@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "http://localhost:8080/api",
+  baseURL: "https://securevault-production-b011.up.railway.app/api",
   headers: {
     "Content-Type": "application/json",
   },
