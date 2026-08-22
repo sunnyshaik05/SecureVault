@@ -39,6 +39,22 @@ public class EmailService {
                 + "SecureVault Security Team"
         );
 
-        mailSender.send(message);
+        try {
+
+            mailSender.send(message);
+
+            System.out.println("OTP EMAIL SENT SUCCESSFULLY TO: " + toEmail);
+
+        } catch (Exception e) {
+
+            System.err.println("========== OTP EMAIL FAILED ==========");
+            System.err.println("Recipient: " + toEmail);
+            System.err.println("Error Type: " + e.getClass().getName());
+            System.err.println("Error Message: " + e.getMessage());
+            e.printStackTrace();
+            System.err.println("======================================");
+
+            throw e;
+        }
     }
 }
