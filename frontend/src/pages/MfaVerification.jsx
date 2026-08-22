@@ -3,7 +3,8 @@ import { useNavigate, useLocation } from "react-router-dom";
 import axios from "axios";
 import { ShieldCheck, ArrowLeft, MailCheck } from "lucide-react";
 
-const API_BASE_URL = "https://securevault-production-b011.up.railway.app/api";
+const API_BASE_URL =
+  "https://securevault-production-b011.up.railway.app/api";
 
 function MfaVerification() {
   const navigate = useNavigate();
@@ -44,7 +45,9 @@ function MfaVerification() {
       );
 
       if (response.data?.success) {
-        setMessage("A new verification code has been sent to your email.");
+        setMessage(
+          "A new verification code has been sent to your email."
+        );
       } else {
         setError(
           response.data?.message ||
@@ -97,21 +100,64 @@ function MfaVerification() {
         }
       );
 
-      if (response.data?.success) {
-        setMessage("Verification successful! Redirecting...");
+      const result = response.data;
 
-        // MFA completed
-        setTimeout(() => {
-          navigate("/dashboard", {
-            replace: true,
-          });
-        }, 700);
-      } else {
+      console.log("MFA verification response:", result);
+
+      if (!result?.success) {
         setError(
-          response.data?.message ||
+          result?.message ||
             "Invalid or expired verification code."
         );
+        return;
       }
+
+      // =====================================================
+      // GET FINAL JWT TOKEN
+      // =====================================================
+
+      const token =
+        result?.token ||
+        result?.data?.token ||
+        result?.data?.accessToken ||
+        result?.accessToken;
+
+      // =====================================================
+      // SAVE JWT
+      // =====================================================
+
+      if (token) {
+        localStorage.setItem("sv_token", token);
+      }
+
+      // =====================================================
+      // SAVE USER IF BACKEND RETURNS USER DATA
+      // =====================================================
+
+      const user =
+        result?.user ||
+        result?.data?.user;
+
+      if (user) {
+        localStorage.setItem(
+          "sv_user",
+          JSON.stringify(user)
+        );
+      }
+
+      // =====================================================
+      // MFA SUCCESS
+      // =====================================================
+
+      setMessage(
+        "Verification successful! Redirecting..."
+      );
+
+      setTimeout(() => {
+        navigate("/dashboard", {
+          replace: true,
+        });
+      }, 700);
     } catch (err) {
       console.error("Verify OTP error:", err);
 
@@ -147,7 +193,10 @@ function MfaVerification() {
 
       <div className="w-full max-w-md">
 
-        {/* Branding */}
+        {/* ===================================================
+            BRANDING
+        =================================================== */}
+
         <div className="mb-8 text-center">
 
           <div className="mb-5 flex items-center justify-center gap-3">
@@ -180,10 +229,14 @@ function MfaVerification() {
 
         </div>
 
-        {/* Card */}
+        {/* ===================================================
+            CARD
+        =================================================== */}
+
         <div className="rounded-[20px] border border-[#232D40] bg-[#111827] p-7 shadow-[0_8px_32px_rgba(0,0,0,0.45)]">
 
-          {/* Icon */}
+          {/* ICON */}
+
           <div className="mb-6 flex justify-center">
 
             <div className="flex h-16 w-16 items-center justify-center rounded-full border border-[#3E6BF0]/30 bg-[#3E6BF0]/10">
@@ -196,7 +249,8 @@ function MfaVerification() {
 
           </div>
 
-          {/* Heading */}
+          {/* HEADING */}
+
           <div className="mb-7 text-center">
 
             <h2 className="text-xl font-semibold text-[#E7ECF5]">
@@ -213,21 +267,30 @@ function MfaVerification() {
 
           </div>
 
-          {/* Success */}
+          {/* =================================================
+              SUCCESS MESSAGE
+          ================================================= */}
+
           {message && (
             <div className="mb-5 rounded-lg border border-[#22C55E]/30 bg-[#22C55E]/10 px-4 py-3 text-sm text-[#22C55E]">
               {message}
             </div>
           )}
 
-          {/* Error */}
+          {/* =================================================
+              ERROR MESSAGE
+          ================================================= */}
+
           {error && (
             <div className="mb-5 rounded-lg border border-[#E5534B]/40 bg-[#E5534B]/10 px-4 py-3 text-sm text-[#E5534B]">
               {error}
             </div>
           )}
 
-          {/* OTP Form */}
+          {/* =================================================
+              OTP FORM
+          ================================================= */}
+
           <form onSubmit={handleVerifyOtp}>
 
             <label
@@ -258,7 +321,10 @@ function MfaVerification() {
               className="w-full rounded-lg border border-[#232D40] bg-[#0A0E17] px-4 py-3 text-center text-xl tracking-[0.45em] text-[#E7ECF5] outline-none transition placeholder:text-[#8996AD] focus:border-[#3E6BF0] focus:ring-2 focus:ring-[#3E6BF0]/40"
             />
 
-            {/* Verify Button */}
+            {/* =================================================
+                VERIFY BUTTON
+            ================================================= */}
+
             <button
               type="submit"
               disabled={loading || otp.length !== 6}
@@ -271,7 +337,10 @@ function MfaVerification() {
 
           </form>
 
-          {/* Resend */}
+          {/* =================================================
+              RESEND
+          ================================================= */}
+
           <div className="mt-6 text-center">
 
             <p className="mb-2 text-sm text-[#8996AD]">
@@ -291,7 +360,10 @@ function MfaVerification() {
 
           </div>
 
-          {/* Back */}
+          {/* =================================================
+              BACK TO LOGIN
+          ================================================= */}
+
           <button
             type="button"
             onClick={handleBackToLogin}
@@ -303,7 +375,10 @@ function MfaVerification() {
 
         </div>
 
-        {/* Security Badge */}
+        {/* ===================================================
+            SECURITY BADGE
+        =================================================== */}
+
         <div className="mt-5 flex items-center justify-center gap-2 text-xs text-[#22D3C7]">
 
           <ShieldCheck className="h-3.5 w-3.5" />

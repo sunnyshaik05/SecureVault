@@ -7,6 +7,7 @@ import {
   RefreshCw,
   Mail,
 } from "lucide-react";
+const API_URL = "https://securevault-production-b011.up.railway.app/api";
 
 const AdminDashboard = () => {
   // =========================================================
@@ -51,17 +52,16 @@ const AdminDashboard = () => {
         throw new Error("Authentication token not found");
       }
 
-      const response = await fetch(
-        "http://localhost:8080/api/admin/dashboard",
-        {
-          method: "GET",
-          headers: {
-            Authorization: `Bearer ${token}`,
-            Accept: "application/json",
-          },
-        }
-      );
-
+     const response = await fetch(
+  `${API_URL}/admin/dashboard`,
+  {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      Accept: "application/json",
+    },
+  }
+);
       const result = await response.json();
 
       if (!response.ok || !result.success) {
@@ -94,16 +94,16 @@ const AdminDashboard = () => {
         throw new Error("Authentication token not found");
       }
 
-      const response = await fetch(
-        "http://localhost:8080/api/admin/users",
-        {
-          method: "GET",
-          headers: {
-            Authorization: `Bearer ${token}`,
-            Accept: "application/json",
-          },
-        }
-      );
+     const response = await fetch(
+  `${API_URL}/admin/users`,
+  {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      Accept: "application/json",
+    },
+  }
+);
 
       const result = await response.json();
 

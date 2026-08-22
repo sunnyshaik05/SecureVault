@@ -17,7 +17,7 @@ import {
   LockKeyhole,
 } from "lucide-react";
 
-const API_URL = "http://localhost:8080/api";
+const API_URL = "https://securevault-production-b011.up.railway.app/api";
 
 // =========================================================
 // REPORTS PAGE
