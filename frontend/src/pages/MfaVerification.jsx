@@ -3,7 +3,7 @@ import { useNavigate, useLocation } from "react-router-dom";
 import axios from "axios";
 import { ShieldCheck, ArrowLeft, MailCheck } from "lucide-react";
 
-const API_BASE_URL = "http://localhost:8080/api";
+const API_BASE_URL = "https://securevault-production-b011.up.railway.app/api";
 
 function MfaVerification() {
   const navigate = useNavigate();
