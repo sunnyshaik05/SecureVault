@@ -20,38 +20,76 @@ public interface CredentialRepository extends JpaRepository<Credential, Long>,
         JpaSpecificationExecutor<Credential> {
 
     // Active credential by id
-    Optional<Credential> findByIdAndUserIdAndDeletedFalse(Long credentialId, Long userId);
+    Optional<Credential> findByIdAndUserIdAndDeletedFalse(
+            Long credentialId,
+            Long userId
+    );
 
     // Deleted credential by id (Restore)
-    Optional<Credential> findByIdAndUserIdAndDeletedTrue(Long credentialId, Long userId);
+    Optional<Credential> findByIdAndUserIdAndDeletedTrue(
+            Long credentialId,
+            Long userId
+    );
 
     // Active credentials with pagination
     @EntityGraph(attributePaths = {"user"})
-    Page<Credential> findByUserIdAndDeletedFalse(Long userId, Pageable pageable);
+    Page<Credential> findByUserIdAndDeletedFalse(
+            Long userId,
+            Pageable pageable
+    );
 
     // Active credentials by category
-    List<Credential> findByUserIdAndCategoryAndDeletedFalse(Long userId, Category category);
-//
-    Optional<Credential> findByIdAndUserId(Long credentialId, Long userId);
+    List<Credential> findByUserIdAndCategoryAndDeletedFalse(
+            Long userId,
+            Category category
+    );
+
+    // Find credential by id and user
+    Optional<Credential> findByIdAndUserId(
+            Long credentialId,
+            Long userId
+    );
 
     // Trash
-    List<Credential> findByUserIdAndDeletedTrue(Long userId);
+    List<Credential> findByUserIdAndDeletedTrue(
+            Long userId
+    );
 
-    // Search (Service lo filter )
-    List<Credential> findByUserIdAndDeletedFalse(Long userId);
+    // Count active credentials
+    long countByUserIdAndDeletedFalse(
+            Long userId
+    );
+
+    // All active credentials
+    List<Credential> findByUserIdAndDeletedFalse(
+            Long userId
+    );
+
+    // =========================================================
+    // FAVORITES
+    // =========================================================
+
+    List<Credential> findByUserIdAndFavoriteTrueAndDeletedFalse(
+            Long userId
+    );
+
+    // =========================================================
+    // SEARCH
+    // =========================================================
 
     @Query("""
-SELECT c FROM Credential c
-WHERE c.user.id = :userId
-AND c.deleted = false
-AND (
-    LOWER(c.title) LIKE LOWER(CONCAT('%', :keyword, '%'))
-    OR LOWER(c.username) LIKE LOWER(CONCAT('%', :keyword, '%'))
-    OR LOWER(c.websiteUrl) LIKE LOWER(CONCAT('%', :keyword, '%'))
-)
-""")
-List<Credential> searchCredentials(
-        @Param("userId") Long userId,
-        @Param("keyword") String keyword);
+        SELECT c FROM Credential c
+        WHERE c.user.id = :userId
+        AND c.deleted = false
+        AND (
+            LOWER(c.title) LIKE LOWER(CONCAT('%', :keyword, '%'))
+            OR LOWER(c.username) LIKE LOWER(CONCAT('%', :keyword, '%'))
+            OR LOWER(c.websiteUrl) LIKE LOWER(CONCAT('%', :keyword, '%'))
+        )
+        """)
+    List<Credential> searchCredentials(
+            @Param("userId") Long userId,
+            @Param("keyword") String keyword
+    );
 }
- 
+

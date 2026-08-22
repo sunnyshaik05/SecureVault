@@ -1,0 +1,17 @@
+<svg width="256" height="256" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="shieldFill" x1="16" y1="8" x2="48" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3E6BF0"/>
+      <stop offset="1" stop-color="#7C6FF0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="64" height="64" rx="14" fill="#0A0E17"/>
+
+  <path d="M32 9 L49 15.5 V29 C49 42 41 51 32 55 C23 51 15 42 15 29 V15.5 Z"
+        fill="url(#shieldFill)" stroke="#3E6BF0" stroke-width="1.2"/>
+
+  <path d="M23.5 31.5 L29 37 L41 23"
+        fill="none" stroke="#22D3C7" stroke-width="4.2"
+        stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -5,12 +5,14 @@ import java.util.Base64;
 import javax.crypto.Cipher;
 import javax.crypto.spec.SecretKeySpec;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 @Component
 public class AESUtil {
 
-    private static final String SECRET_KEY = "1234567890123456"; // 16 characters
+    @Value("${aes.secret}")
+    private String SECRET_KEY;
 
     public String encrypt(String data) {
         try {

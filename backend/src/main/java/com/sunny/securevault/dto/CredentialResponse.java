@@ -1,25 +1,37 @@
 package com.sunny.securevault.dto;
 
-import java.time.LocalDateTime;
-import java.io.Serializable;
-
 import com.sunny.securevault.entity.Category;
 
-public class CredentialResponse implements Serializable {
+import java.time.LocalDateTime;
 
-    private static final long serialVersionUID = 1L;
+public class CredentialResponse {
 
     private Long id;
+
     private String title;
+
     private String username;
+
+    private String password;
+
+    private String maskedPassword;
+
     private String websiteUrl;
+
     private String notes;
+
     private Category category;
+
+    private boolean favorite;
+
     private LocalDateTime createdAt;
+
     private LocalDateTime updatedAt;
 
-    public CredentialResponse() {
-    }
+
+    // =========================
+    // GETTERS AND SETTERS
+    // =========================
 
     public Long getId() {
         return id;
@@ -29,6 +41,7 @@ public class CredentialResponse implements Serializable {
         this.id = id;
     }
 
+
     public String getTitle() {
         return title;
     }
@@ -36,6 +49,7 @@ public class CredentialResponse implements Serializable {
     public void setTitle(String title) {
         this.title = title;
     }
+
 
     public String getUsername() {
         return username;
@@ -45,6 +59,25 @@ public class CredentialResponse implements Serializable {
         this.username = username;
     }
 
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+
+    public String getMaskedPassword() {
+        return maskedPassword;
+    }
+
+    public void setMaskedPassword(String maskedPassword) {
+        this.maskedPassword = maskedPassword;
+    }
+
+
     public String getWebsiteUrl() {
         return websiteUrl;
     }
@@ -52,6 +85,7 @@ public class CredentialResponse implements Serializable {
     public void setWebsiteUrl(String websiteUrl) {
         this.websiteUrl = websiteUrl;
     }
+
 
     public String getNotes() {
         return notes;
@@ -61,6 +95,7 @@ public class CredentialResponse implements Serializable {
         this.notes = notes;
     }
 
+
     public Category getCategory() {
         return category;
     }
@@ -68,6 +103,20 @@ public class CredentialResponse implements Serializable {
     public void setCategory(Category category) {
         this.category = category;
     }
+
+
+    // =========================
+    // FAVORITE
+    // =========================
+
+    public boolean isFavorite() {
+        return favorite;
+    }
+
+    public void setFavorite(boolean favorite) {
+        this.favorite = favorite;
+    }
+
 
     public LocalDateTime getCreatedAt() {
         return createdAt;
@@ -77,6 +126,7 @@ public class CredentialResponse implements Serializable {
         this.createdAt = createdAt;
     }
 
+
     public LocalDateTime getUpdatedAt() {
         return updatedAt;
     }
@@ -85,3 +135,4 @@ public class CredentialResponse implements Serializable {
         this.updatedAt = updatedAt;
     }
 }
+

@@ -22,6 +22,20 @@ public class AuditLog {
 
     private LocalDateTime timestamp;
 
+    // Security monitoring fields
+    private boolean success;
+
+    private String ipAddress;
+
+    private String deviceInfo;
+
+    @Enumerated(EnumType.STRING)
+    private RiskLevel riskLevel;
+
+    private boolean securityAlert;
+
+    private String alertMessage;
+
     public AuditLog() {
     }
 
@@ -67,5 +81,53 @@ public class AuditLog {
 
     public void setTimestamp(LocalDateTime timestamp) {
         this.timestamp = timestamp;
+    }
+
+    public boolean isSuccess() {
+        return success;
+    }
+
+    public void setSuccess(boolean success) {
+        this.success = success;
+    }
+
+    public String getIpAddress() {
+        return ipAddress;
+    }
+
+    public void setIpAddress(String ipAddress) {
+        this.ipAddress = ipAddress;
+    }
+
+    public String getDeviceInfo() {
+        return deviceInfo;
+    }
+
+    public void setDeviceInfo(String deviceInfo) {
+        this.deviceInfo = deviceInfo;
+    }
+
+    public RiskLevel getRiskLevel() {
+        return riskLevel;
+    }
+
+    public void setRiskLevel(RiskLevel riskLevel) {
+        this.riskLevel = riskLevel;
+    }
+
+    public boolean isSecurityAlert() {
+        return securityAlert;
+    }
+
+    public void setSecurityAlert(boolean securityAlert) {
+        this.securityAlert = securityAlert;
+    }
+
+    public String getAlertMessage() {
+        return alertMessage;
+    }
+
+    public void setAlertMessage(String alertMessage) {
+        this.alertMessage = alertMessage;
     }
 }

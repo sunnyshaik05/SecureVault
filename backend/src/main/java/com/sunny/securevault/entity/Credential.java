@@ -1,51 +1,54 @@
+
 package com.sunny.securevault.entity;
 
-import java.time.LocalDateTime;
 import jakarta.persistence.*;
-import java.util.List;
+import java.time.LocalDateTime;
 
 @Entity
-@Table(
-    name = "credentials",
-    indexes = {
-        @Index(name = "idx_title", columnList = "title"),
-        @Index(name = "idx_category", columnList = "category")
-    }
-)
+@Table(name = "credentials")
 public class Credential {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(nullable = false)
     private String title;
 
+    @Column(nullable = false)
     private String username;
 
-    @Column(name = "encrypted_password")
+    @Column(nullable = false, length = 1000)
     private String encryptedPassword;
 
     private String websiteUrl;
 
+    @Column(length = 2000)
     private String notes;
 
     @Enumerated(EnumType.STRING)
     private Category category;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "user_id")
+    @JoinColumn(name = "user_id", nullable = false)
     private User user;
+
+    @Column(nullable = false)
+    private boolean deleted = false;
+
+    private LocalDateTime deletedAt;
+
+    @Column(nullable = false)
+    private boolean favorite = false;
 
     private LocalDateTime createdAt;
 
     private LocalDateTime updatedAt;
 
-    private boolean deleted = false;
 
-     private LocalDateTime deletedAt;
-
-        @OneToMany(mappedBy = "credential", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<PasswordHistory> passwordHistories;
+    // =========================
+    // GETTERS AND SETTERS
+    // =========================
 
     public Long getId() {
         return id;
@@ -55,6 +58,7 @@ public class Credential {
         this.id = id;
     }
 
+
     public String getTitle() {
         return title;
     }
@@ -62,6 +66,7 @@ public class Credential {
     public void setTitle(String title) {
         this.title = title;
     }
+
 
     public String getUsername() {
         return username;
@@ -71,6 +76,7 @@ public class Credential {
         this.username = username;
     }
 
+
     public String getEncryptedPassword() {
         return encryptedPassword;
     }
@@ -78,6 +84,7 @@ public class Credential {
     public void setEncryptedPassword(String encryptedPassword) {
         this.encryptedPassword = encryptedPassword;
     }
+
 
     public String getWebsiteUrl() {
         return websiteUrl;
@@ -87,6 +94,7 @@ public class Credential {
         this.websiteUrl = websiteUrl;
     }
 
+
     public String getNotes() {
         return notes;
     }
@@ -94,6 +102,7 @@ public class Credential {
     public void setNotes(String notes) {
         this.notes = notes;
     }
+
 
     public Category getCategory() {
         return category;
@@ -103,6 +112,7 @@ public class Credential {
         this.category = category;
     }
 
+
     public User getUser() {
         return user;
     }
@@ -110,6 +120,38 @@ public class Credential {
     public void setUser(User user) {
         this.user = user;
     }
+
+
+    public boolean isDeleted() {
+        return deleted;
+    }
+
+    public void setDeleted(boolean deleted) {
+        this.deleted = deleted;
+    }
+
+
+    public LocalDateTime getDeletedAt() {
+        return deletedAt;
+    }
+
+    public void setDeletedAt(LocalDateTime deletedAt) {
+        this.deletedAt = deletedAt;
+    }
+
+
+    // =========================
+    // FAVORITE
+    // =========================
+
+    public boolean isFavorite() {
+        return favorite;
+    }
+
+    public void setFavorite(boolean favorite) {
+        this.favorite = favorite;
+    }
+
 
     public LocalDateTime getCreatedAt() {
         return createdAt;
@@ -119,6 +161,7 @@ public class Credential {
         this.createdAt = createdAt;
     }
 
+
     public LocalDateTime getUpdatedAt() {
         return updatedAt;
     }
@@ -126,26 +169,5 @@ public class Credential {
     public void setUpdatedAt(LocalDateTime updatedAt) {
         this.updatedAt = updatedAt;
     }
-    public boolean isDeleted() {
-    return deleted;
 }
 
-public void setDeleted(boolean deleted) {
-    this.deleted = deleted;
-}
-
-public LocalDateTime getDeletedAt() {
-    return deletedAt;
-}
-
-public void setDeletedAt(LocalDateTime deletedAt) {
-    this.deletedAt = deletedAt;
-}
-    public List<PasswordHistory> getPasswordHistories() {
-    return passwordHistories;
-}
-
-public void setPasswordHistories(List<PasswordHistory> passwordHistories) {
-    this.passwordHistories = passwordHistories;
-}
-}
