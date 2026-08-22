@@ -15,16 +15,11 @@ public class EmailService {
         this.mailSender = mailSender;
     }
 
-    // =========================================================
-    // SEND OTP EMAIL
-    // =========================================================
-
     public void sendOtpEmail(String toEmail, String otp) {
 
         SimpleMailMessage message = new SimpleMailMessage();
 
         message.setTo(toEmail);
-
         message.setSubject("SecureVault - Your Verification Code");
 
         message.setText(
@@ -43,18 +38,26 @@ public class EmailService {
 
             mailSender.send(message);
 
-            System.out.println("OTP EMAIL SENT SUCCESSFULLY TO: " + toEmail);
-
         } catch (Exception e) {
 
-            System.err.println("========== OTP EMAIL FAILED ==========");
-            System.err.println("Recipient: " + toEmail);
-            System.err.println("Error Type: " + e.getClass().getName());
-            System.err.println("Error Message: " + e.getMessage());
-            e.printStackTrace();
-            System.err.println("======================================");
+            System.err.println("========== MAIL ERROR ==========");
+            System.err.println("TYPE: " + e.getClass().getName());
+            System.err.println("MESSAGE: " + e.getMessage());
 
-            throw e;
+            if (e.getCause() != null) {
+                System.err.println("CAUSE TYPE: " + e.getCause().getClass().getName());
+                System.err.println("CAUSE MESSAGE: " + e.getCause().getMessage());
+            }
+
+            e.printStackTrace();
+
+            System.err.println("================================");
+
+            throw new RuntimeException(
+                    "SMTP ERROR: " + e.getClass().getSimpleName()
+                            + " - " + e.getMessage(),
+                    e
+            );
         }
     }
 }
