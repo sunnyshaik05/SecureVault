@@ -159,7 +159,8 @@ public class SecurityConfig {
                 "http://127.0.0.1:5174",
 
                 // Vercel production frontend
-                "https://secure-vault-git-sunny-shaik-sunnyshaik05s-projects.vercel.app"
+                "https://secure-vault-git-sunny-shaik-sunnyshaik05s-projects.vercel.app",
+                "https://secure-vault-eight-gules.vercel.app"
         )
 );
         // ---------------------------------------------------------
