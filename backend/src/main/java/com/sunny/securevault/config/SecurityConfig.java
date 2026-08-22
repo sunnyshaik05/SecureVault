@@ -152,14 +152,16 @@ public class SecurityConfig {
         // ---------------------------------------------------------
 
         configuration.setAllowedOrigins(
-                List.of(
-                        "http://localhost:5173",
-                        "http://127.0.0.1:5173",
-                        "http://localhost:5174",
-                        "http://127.0.0.1:5174"
-                )
-        );
+        List.of(
+                "http://localhost:5173",
+                "http://127.0.0.1:5173",
+                "http://localhost:5174",
+                "http://127.0.0.1:5174",
 
+                // Vercel production frontend
+                "https://secure-vault-git-sunny-shaik-sunnyshaik05s-projects.vercel.app"
+        )
+);
         // ---------------------------------------------------------
         // HTTP METHODS
         // ---------------------------------------------------------
